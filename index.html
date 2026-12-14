@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d2b25" />
+  <meta name="description" content="追风小熊 · Bear & Breeze：一个用 Three.js 打造的可交互 3D 童话骑行体验。陪小熊骑着单车穿过开满花的山谷，收集金橡果，收集一路的晚风。" />
+  <title>追风小熊 · Bear &amp; Breeze</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23163f34'/%3E%3Cpath d='M17 27c0-7 7-12 15-12s15 5 15 12c0 2-1.5 3.5-3.5 3.5h-23C18.5 30.5 17 29 17 27Z' fill='%23efb54a'/%3E%3Cpath d='M21 32.5h22c.5 11-4.5 19-11 22-6.5-3-11.5-11-11-22Z' fill='%23f7c767'/%3E%3Cpath d='M32 15c.3-3 2-5 5-6' fill='none' stroke='%23efb54a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="ic-acorn" viewBox="0 0 24 24">
+      <path d="M5.1 9.4c0-3 3.1-5.1 6.9-5.1s6.9 2.1 6.9 5.1c0 .8-.7 1.5-1.5 1.5H6.6c-.8 0-1.5-.7-1.5-1.5Z" fill="currentColor" stroke="none"/>
+      <path d="M12 4.3c.1-1.3.8-2.1 2-2.6" fill="none"/>
+      <path d="M7.1 11.5h9.8c.2 4.7-1.9 8.3-4.9 9.7-3-1.4-5.1-5-4.9-9.7Z" fill="currentColor" stroke="none"/>
+      <path d="M9.4 14.2c.4 1.6 1.2 2.8 2.4 3.6" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.1"/>
+      <path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.35 5.35l1.5 1.5M17.15 17.15l1.5 1.5M18.65 5.35l-1.5 1.5M6.85 17.15l-1.5 1.5"/>
+    </symbol>
+    <symbol id="ic-dusk" viewBox="0 0 24 24">
+      <path d="M3 16.6h18M6.6 16.6a5.4 5.4 0 0 1 10.8 0"/>
+      <path d="M12 4.8v3.1M5.2 7.6l1.9 1.9M18.8 7.6l-1.9 1.9M2.4 20.2h19.2"/>
+    </symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24">
+      <path d="M19.8 14.5A8.2 8.2 0 0 1 9.5 4.2a8.2 8.2 0 1 0 10.3 10.3Z"/>
+      <path d="M17.3 4.2v2.6M16 5.5h2.6" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="ic-cloud" viewBox="0 0 24 24">
+      <path d="M7.2 18.2h9.6a3.7 3.7 0 0 0 .4-7.4A5.6 5.6 0 0 0 6.4 9.2a4.5 4.5 0 0 0 .8 9Z"/>
+    </symbol>
+    <symbol id="ic-flower" viewBox="0 0 24 24">
+      <circle cx="12" cy="6.5" r="2.4"/>
+      <circle cx="17.1" cy="10.2" r="2.4"/>
+      <circle cx="15.2" cy="16.2" r="2.4"/>
+      <circle cx="8.8" cy="16.2" r="2.4"/>
+      <circle cx="6.9" cy="10.2" r="2.4"/>
+      <circle cx="12" cy="11.5" r="2.1"/>
+    </symbol>
+    <symbol id="ic-rain" viewBox="0 0 24 24">
+      <path d="M7.2 14.4h9.6a3.5 3.5 0 0 0 .4-7A5.3 5.3 0 0 0 6.5 5.9a4.3 4.3 0 0 0 .7 8.5Z"/>
+      <path d="M8.1 17.2l-.7 2M12.3 17.2l-.7 2M16.5 17.2l-.7 2"/>
+    </symbol>
+    <symbol id="ic-bell" viewBox="0 0 24 24">
+      <path d="M6.2 16.4c1.2-1 1.7-2.5 1.7-5.1a4.1 4.1 0 0 1 8.2 0c0 2.6.5 4.1 1.7 5.1H6.2Z"/>
+      <path d="M10 19a2.1 2.1 0 0 0 4 0M12 4.1v1.7"/>
+    </symbol>
+    <symbol id="ic-volume" viewBox="0 0 24 24">
+      <path d="M4 9.5v5h3.3l4.2 3.3V6.2L7.3 9.5H4Z"/>
+      <path d="M15 9a4.2 4.2 0 0 1 0 6M17.7 6.5a8 8 0 0 1 0 11"/>
+    </symbol>
+    <symbol id="ic-volume-off" viewBox="0 0 24 24">
+      <path d="M4 9.5v5h3.3l4.2 3.3V6.2L7.3 9.5H4Z"/>
+      <path d="M15.5 9.5l4.5 5M20 9.5l-4.5 5"/>
+    </symbol>
+    <symbol id="ic-cam-follow" viewBox="0 0 24 24">
+      <rect x="3.2" y="6.8" width="17.6" height="12.4" rx="3"/>
+      <circle cx="12" cy="13" r="3.2"/>
+      <path d="M8.2 6.8l1.2-2.1h5.2l1.2 2.1"/>
+    </symbol>
+    <symbol id="ic-cam-side" viewBox="0 0 24 24">
+      <path d="M2.8 12S6.2 6 12 6s9.2 6 9.2 6-3.4 6-9.2 6-9.2-6-9.2-6Z"/>
+      <circle cx="12" cy="12" r="2.8"/>
+    </symbol>
+    <symbol id="ic-cam-aerial" viewBox="0 0 24 24">
+      <path d="M2.8 19.5 9 11l3.7 4.7 2.5-3.1 6 6.9H2.8Z"/>
+      <circle cx="17.1" cy="6.4" r="2.2"/>
+    </symbol>
+    <symbol id="ic-postcard" viewBox="0 0 24 24">
+      <rect x="3" y="5.2" width="18" height="13.6" rx="2.4"/>
+      <circle cx="8.3" cy="10.1" r="1.6"/>
+      <path d="M4 16.8l4.7-4.2 3.2 2.8 3.2-2.6 5 4.3"/>
+    </symbol>
+    <symbol id="ic-arrow-right" viewBox="0 0 24 24">
+      <path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5"/>
+    </symbol>
+    <symbol id="ic-chevron-left" viewBox="0 0 24 24">
+      <path d="M14.5 5.5 8 12l6.5 6.5"/>
+    </symbol>
+    <symbol id="ic-chevron-right" viewBox="0 0 24 24">
+      <path d="M9.5 5.5 16 12l-6.5 6.5"/>
+    </symbol>
+    <symbol id="ic-brake" viewBox="0 0 24 24">
+      <path d="M8.2 3.5h7.6l4.7 4.7v7.6l-4.7 4.7H8.2l-4.7-4.7V8.2l4.7-4.7Z"/>
+      <path d="M12 7.8v5.1"/>
+      <circle cx="12" cy="16.2" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="ic-pedal" viewBox="0 0 24 24">
+      <path d="M5 12a7 7 0 0 1 12.2-4.7M19 12a7 7 0 0 1-12.2 4.7"/>
+      <path d="M17.5 3.8v3.7h-3.7M6.5 20.2v-3.7h3.7"/>
+    </symbol>
+    <symbol id="ic-bolt" viewBox="0 0 24 24">
+      <path d="M13.3 2.8 5.6 13.4h5.2l-1 7.8 7.7-10.6h-5.3l1.1-7.8Z"/>
+    </symbol>
+    <symbol id="ic-drag" viewBox="0 0 24 24">
+      <path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>
+    </symbol>
+    <symbol id="ic-wheel" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.6"/>
+      <circle cx="12" cy="12" r="2.2"/>
+      <path d="M12 3.4v6.4M12 14.2v6.4M3.4 12h6.4M14.2 12h6.4M5.9 5.9l4.5 4.5M13.6 13.6l4.5 4.5M18.1 5.9l-4.5 4.5M10.4 13.6l-4.5 4.5"/>
+    </symbol>
+    <symbol id="ic-sparkle" viewBox="0 0 24 24">
+      <path d="M12 2.6c.7 5.2 3.6 8.1 8.8 8.8-5.2.7-8.1 3.6-8.8 8.8-.7-5.2-3.6-8.1-8.8-8.8 5.2-.7 8.1-3.6 8.8-8.8Z"/>
+      <path d="M19.4 3v2.8M18 4.4h2.8" stroke-width="1.3"/>
+    </symbol>
+  </svg>
+
+  <div id="app">
+    <div id="stage">
+      <canvas id="scene" aria-label="一只围着围巾的小熊骑着青绿色单车，穿过开满花的山谷"></canvas>
+    </div>
+
+    <!-- Loading screen -->
+    <div id="loading" role="status" aria-live="polite">
+      <div class="loading-inner">
+        <div class="loading-mark"><svg class="ic"><use href="#ic-acorn"></use></svg></div>
+        <p class="loading-kicker">BEAR &amp; BREEZE</p>
+        <h2 class="loading-title">追风小熊</h2>
+        <p class="loading-note" id="loading-note">正在给轮胎打气，给山谷上色…</p>
+        <div class="loading-track"><span id="loading-bar"></span></div>
+      </div>
+    </div>
+
+    <!-- Welcome overlay -->
+    <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-inner">
+        <div class="eyebrow"><span class="eyebrow-line"></span>A THREE.JS STORYBOOK RIDE</div>
+        <h1 id="welcome-title" class="welcome-title">
+          <span class="title-cn">追风小熊</span>
+          <svg class="title-swash" viewBox="0 0 440 28" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M6 17 C 112 3, 268 3, 434 14" />
+            <path d="M44 24 C 150 14, 282 14, 396 21" />
+          </svg>
+        </h1>
+        <div class="welcome-subline">
+          <span class="welcome-en">Bear <em>&amp;</em> Breeze</span>
+          <span class="seal" aria-hidden="true">熊</span>
+        </div>
+        <p class="welcome-copy">
+          傍晚的风、车铃和满筐金橡果。<br />
+          跨上单车，陪小熊穿过开满花的山谷，去追一场不赶时间的落日。
+        </p>
+        <div class="welcome-cta-row">
+          <button id="start-btn" class="start-btn" type="button">
+            <span class="start-label">
+              <strong>开始骑行</strong>
+              <small>点击即开启音乐与车铃</small>
+            </span>
+            <span class="start-arrow"><svg class="ic"><use href="#ic-arrow-right"></use></svg></span>
+          </button>
+        </div>
+        <div class="welcome-keys" aria-hidden="true">
+          <span><svg class="ic"><use href="#ic-drag"></use></svg>拖动环视</span>
+          <span><svg class="ic"><use href="#ic-wheel"></use></svg>滚轮远近</span>
+          <span><svg class="ic"><use href="#ic-cam-follow"></use></svg>WASD 骑行</span>
+        </div>
+        <div class="welcome-meta">
+          <span>纯代码建模</span><i></i><span>实时生成音乐</span><i></i><span>三种天光 · 三种天气 · 可选镜头</span>
+        </div>
+      </div>
+      <div class="welcome-credit">拖拽鼠标，可以先绕着熟睡的山谷转一圈</div>
+    </section>
+
+    <!-- HUD -->
+    <div id="hud" class="hud">
+      <header class="topbar">
+        <div class="brand hud-item" style="--delay: .05s">
+          <span class="brand-mark"><svg class="ic"><use href="#ic-acorn"></use></svg></span>
+          <span class="brand-text">
+            <strong>追风小熊</strong>
+            <small>BEAR &amp; BREEZE</small>
+          </span>
+        </div>
+
+        <div class="score-pill hud-item" id="score-pill" style="--delay: .12s" aria-label="收集到的金橡果">
+          <svg class="ic score-ic"><use href="#ic-acorn"></use></svg>
+          <span class="score-label">金橡果</span>
+          <span class="score-num" id="acorn-count">0</span>
+          <span class="combo-chip" id="combo-chip">连击 <b>×<span id="combo-num">2</span></b></span>
+        </div>
+
+        <div class="top-tools hud-item" style="--delay: .19s">
+          <div class="tool-cluster" role="group" aria-label="天光">
+            <button class="seg-btn is-active" type="button" data-time="day" title="晴昼 (1)" aria-label="晴昼">
+              <svg class="ic"><use href="#ic-sun"></use></svg><span>昼</span>
+            </button>
+            <button class="seg-btn" type="button" data-time="dusk" title="暮色 (2)" aria-label="暮色">
+              <svg class="ic"><use href="#ic-dusk"></use></svg><span>暮</span>
+            </button>
+            <button class="seg-btn" type="button" data-time="night" title="星夜 (3)" aria-label="星夜">
+              <svg class="ic"><use href="#ic-moon"></use></svg><span>夜</span>
+            </button>
+          </div>
+          <div class="tool-cluster" role="group" aria-label="天气">
+            <button class="seg-btn is-active" type="button" data-weather="clear" title="晴朗" aria-label="晴朗">
+              <svg class="ic"><use href="#ic-cloud"></use></svg><span>晴</span>
+            </button>
+            <button class="seg-btn" type="button" data-weather="petals" title="花瓣风" aria-label="花瓣风">
+              <svg class="ic"><use href="#ic-flower"></use></svg><span>花</span>
+            </button>
+            <button class="seg-btn" type="button" data-weather="rain" title="细雨" aria-label="细雨">
+              <svg class="ic"><use href="#ic-rain"></use></svg><span>雨</span>
+            </button>
+          </div>
+          <button class="round-btn" id="bell-btn" type="button" title="打铃 (空格)" aria-label="打铃">
+            <svg class="ic"><use href="#ic-bell"></use></svg>
+          </button>
+          <button class="round-btn" id="sound-btn" type="button" title="声音" aria-label="声音">
+            <svg class="ic"><use href="#ic-volume"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <aside class="speed-card hud-item" style="--delay: .27s" data-mode="cruise" aria-label="速度与里程">
+        <div class="gauge">
+          <svg viewBox="0 0 84 84" aria-hidden="true">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f0b64c" />
+                <stop offset="100%" stop-color="#e8664c" />
+              </linearGradient>
+            </defs>
+            <circle class="gauge-track" cx="42" cy="42" r="34" />
+            <circle class="gauge-value" id="speed-ring" cx="42" cy="42" r="34" />
+          </svg>
+          <div class="gauge-center">
+            <span class="gauge-num" id="speed-num">17</span>
+            <span class="gauge-unit">km/h</span>
+          </div>
+        </div>
+        <div class="speed-meta">
+          <div class="speed-mode">
+            <span class="mode-dot"></span>
+            <span id="riding-mode">自在巡航</span>
+          </div>
+          <div class="speed-distance">已骑行 <b id="distance">0.00 km</b></div>
+          <div class="speed-signature">慢慢骑，比较快</div>
+        </div>
+      </aside>
+
+      <aside class="camera-dock hud-item" style="--delay: .33s" aria-label="镜头与明信片">
+        <div class="dock-head">
+          <span class="dock-title">镜头</span>
+          <span class="dock-hint">拖动环视 · 滚轮远近</span>
+        </div>
+        <div class="dock-row">
+          <button class="cam-btn is-active" type="button" data-cam="0" aria-pressed="true" title="追风 (C)">
+            <svg class="ic"><use href="#ic-cam-follow"></use></svg><span>追风</span>
+          </button>
+          <button class="cam-btn" type="button" data-cam="1" aria-pressed="false" title="侧影 (C)">
+            <svg class="ic"><use href="#ic-cam-side"></use></svg><span>侧影</span>
+          </button>
+          <button class="cam-btn" type="button" data-cam="2" aria-pressed="false" title="俯瞰 (C)">
+            <svg class="ic"><use href="#ic-cam-aerial"></use></svg><span>俯瞰</span>
+          </button>
+          <span class="dock-divider" aria-hidden="true"></span>
+          <button class="cam-btn postcard-btn" id="postcard-btn" type="button" title="保存明信片 (P)">
+            <svg class="ic"><use href="#ic-postcard"></use></svg><span>明信片</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="tips hud-item" style="--delay: .39s" aria-hidden="true">
+        <span><kbd>W</kbd> 加速</span>
+        <span><kbd>S</kbd> 刹车</span>
+        <span><kbd>A</kbd><kbd>D</kbd> 转向</span>
+        <span><kbd>Shift</kbd> 冲刺</span>
+        <span><kbd>空格</kbd> 车铃</span>
+        <span><kbd>C</kbd> 镜头</span>
+      </div>
+
+      <!-- Touch controls (coarse pointers / small screens) -->
+      <div class="touch-controls" aria-label="触屏骑行控制">
+        <div class="touch-pad touch-steer">
+          <button class="touch-btn" type="button" data-action="left" aria-label="向左转">
+            <svg class="ic"><use href="#ic-chevron-left"></use></svg><span>左</span>
+          </button>
+          <button class="touch-btn" type="button" data-action="right" aria-label="向右转">
+            <svg class="ic"><use href="#ic-chevron-right"></use></svg><span>右</span>
+          </button>
+        </div>
+        <div class="touch-pad touch-actions">
+          <button class="touch-btn small" type="button" data-action="bell" aria-label="打铃">
+            <svg class="ic"><use href="#ic-bell"></use></svg><span>铃</span>
+          </button>
+          <button class="touch-btn small" type="button" data-action="brake" aria-label="刹车">
+            <svg class="ic"><use href="#ic-brake"></use></svg><span>刹</span>
+          </button>
+          <button class="touch-btn accent" type="button" data-action="pedal" aria-label="加速踩踏">
+            <svg class="ic"><use href="#ic-pedal"></use></svg><span>踩</span>
+          </button>
+          <button class="touch-btn gold" type="button" data-action="boost" aria-label="冲刺">
+            <svg class="ic"><use href="#ic-bolt"></use></svg><span>冲</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="collect-toast" class="collect-toast" role="status" aria-live="polite"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+  <script>
+    // Friendly failure message if the module graph or WebGL fails before the app boots.
+    (function () {
+      function fail(message) {
+        var loading = document.getElementById('loading');
+        if (!loading) return;
+        loading.classList.add('is-error');
+        var note = document.getElementById('loading-note');
+        var bar = document.getElementById('loading-bar');
+        if (note) note.textContent = message;
+        if (bar) bar.style.display = 'none';
+      }
+      window.addEventListener('error', function (event) {
+        if (document.getElementById('loading').classList.contains('is-hidden')) return;
+        fail('启动时遇到了一点问题：' + (event.message || '请刷新页面重试') + '（可打开开发者工具查看详情）');
+      });
+      window.addEventListener('unhandledrejection', function (event) {
+        if (document.getElementById('loading').classList.contains('is-hidden')) return;
+        fail('启动时遇到了一点问题：' + (event.reason && event.reason.message ? event.reason.message : '请刷新页面重试'));
+      });
+      if (location.protocol === 'file:') {
+        fail('请先运行文件夹里的 start.bat（或执行 npm start），再打开终端里显示的本机网址。浏览器不允许直接双击本地文件运行 ES 模块。');
+      }
+    })();
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

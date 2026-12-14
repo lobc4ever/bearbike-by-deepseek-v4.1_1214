@@ -1,0 +1,4 @@
+# Keep the Windows launcher byte-for-byte with CRLF line endings in every clone/download.
+*.bat -text
+*.cmd -text
+*.sh text eol=lf

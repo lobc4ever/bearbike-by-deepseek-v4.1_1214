@@ -1,0 +1,14 @@
+1272972	three.module.js	https://unpkg.com/three@0.160.0/build/three.module.js
+4651	addons/postprocessing/EffectComposer.js	https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js
+1915	addons/postprocessing/RenderPass.js	https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/RenderPass.js
+12406	addons/postprocessing/UnrealBloomPass.js	https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js
+2398	addons/postprocessing/OutputPass.js	https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/OutputPass.js
+1576	addons/postprocessing/ShaderPass.js	https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/ShaderPass.js
+1706	addons/postprocessing/Pass.js	https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/Pass.js
+2231	addons/postprocessing/MaskPass.js	https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/MaskPass.js
+571	addons/shaders/CopyShader.js	https://unpkg.com/three@0.160.0/examples/jsm/shaders/CopyShader.js
+1192	addons/shaders/LuminosityHighPassShader.js	https://unpkg.com/three@0.160.0/examples/jsm/shaders/LuminosityHighPassShader.js
+1393	addons/shaders/OutputShader.js	https://unpkg.com/three@0.160.0/examples/jsm/shaders/OutputShader.js
+31906	addons/utils/BufferGeometryUtils.js	https://unpkg.com/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js
+4625	addons/geometries/RoundedBoxGeometry.js	https://unpkg.com/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js
+1081	THREE-LICENSE.txt	https://unpkg.com/three@0.160.0/LICENSE
