@@ -17,7 +17,8 @@ fs.mkdirSync(SHOTS, { recursive: true });
 
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const PORT = 9333;
-const BASE = 'http://127.0.0.1:5173/';
+const BASE = process.env.CAPTURE_BASE || 'http://127.0.0.1:5173/';
+const SHOT_PREFIX = process.env.CAPTURE_PREFIX || '';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -81,7 +82,7 @@ class CDP {
   }
   async shot(name) {
     const res = await this.send('Page.captureScreenshot', { format: 'png', fromSurface: true });
-    const file = path.join(SHOTS, name);
+    const file = path.join(SHOTS, SHOT_PREFIX + name);
     fs.writeFileSync(file, Buffer.from(res.data, 'base64'));
     console.log('shot:', file);
     return file;
